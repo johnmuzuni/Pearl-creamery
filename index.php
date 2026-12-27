@@ -13,73 +13,129 @@
   <link href="assets/css/pearl.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top pc-nav py-3">
+  <div class="trust-bar">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+      <span><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Made fresh in Kampala</span>
+      <span class="trust-divider" aria-hidden="true"></span>
+      <span>Delivered chilled to your door</span>
+      <a href="tel:+256780457866">Questions? Call <?= CONTACT_PHONE ?></a>
+    </div>
+  </div>
+
+  <nav class="navbar sticky-top pc-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="#top">
         <span class="brand-mark">P</span>
-        <span class="lh-1"><span class="brand-name d-block">Pearl Creamery</span><small class="brand-sub">Goodness in every spoon</small></span>
+        <span class="brand-lockup"><span class="brand-name d-block">Pearl Creamery</span><small class="brand-sub">GOODNESS IN EVERY SPOON</small></span>
       </a>
-      <div class="d-flex align-items-center gap-2 ms-auto">
-        <a class="nav-link d-none d-md-inline px-3" href="#catalog">Our yoghurts</a>
-        <a class="btn btn-outline-pearl btn-sm d-none d-sm-inline-flex align-items-center gap-1" href="admin/login.php"><i class="bi bi-lock" aria-hidden="true"></i> Staff login</a>
-        <button class="btn btn-pearl px-4" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-label="Open cart">
-          Cart <span id="cartCount" class="badge rounded-pill text-bg-light ms-1">0</span>
+      <div class="nav-actions">
+        <a class="nav-link" href="#catalog">Our yoghurt</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <button class="btn btn-pearl cart-trigger" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-label="Open cart">
+          <i class="bi bi-bag" aria-hidden="true"></i><span class="cart-label">Cart</span><span id="cartCount" class="cart-count">0</span>
         </button>
       </div>
     </div>
   </nav>
 
-  <header id="top" class="hero py-5">
+  <main>
+  <header id="top" class="hero">
     <div class="container">
-      <div class="row align-items-center gy-4">
-        <div class="col-lg-7">
-          <h1 class="font-serif display-4 fw-bold">Pure. Creamy. Delicious.</h1>
-          <p class="lead hero-copy mt-3">Fresh yoghurt made in Kampala and brought to your door. No account, no sign-up. Pick your flavours, share your location and we deliver.</p>
-          <div class="d-flex flex-wrap gap-2 mt-2">
-            <a href="#catalog" class="btn btn-pearl btn-lg px-4">Order yoghurt</a>
-            <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>?text=<?= rawurlencode('Hello Pearl Creamery, I would like to order yoghurt.') ?>" class="btn btn-whatsapp btn-lg px-4" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Chat on WhatsApp</a>
+      <div class="hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> A LITTLE JOY, MADE FRESH</p>
+          <h1>Make room<br>for <em>something</em><br><em>good.</em></h1>
+          <p class="hero-copy">Creamy, feel-good yoghurt made fresh in Kampala. Choose your favourite, place your order, and we’ll bring it to your door.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-pearl btn-lg">Find your flavour <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>?text=<?= rawurlencode('Hello Pearl Creamery, I would like to order yoghurt.') ?>" class="whatsapp-link" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Order on WhatsApp</a>
           </div>
+          <div class="hero-note"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> No account needed. Just good yoghurt.</div>
         </div>
-        <div class="col-lg-5">
-          <div class="weather-card" id="weatherCard" aria-live="polite">
-            <div class="d-flex align-items-baseline gap-2">
-              <span class="temp" id="wxTemp">--</span><span class="text-muted" id="wxPlace">Kampala</span>
-            </div>
-            <p class="mb-0 mt-2" id="wxMsg">Checking the weather for a yoghurt suggestion&hellip;</p>
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <img class="hero-image" src="assets/img/bowl.jpg" alt="Creamy Pearl yoghurt topped with fresh strawberries and blueberries">
+            <div class="image-caption"><span>Simple ingredients.</span><span>So much goodness.</span></div>
           </div>
+          <div class="fresh-stamp" aria-label="Freshly made with care">
+            <span class="stamp-top">FRESHLY MADE</span>
+            <i class="bi bi-heart-fill" aria-hidden="true"></i>
+            <span class="stamp-bottom">WITH CARE</span>
+          </div>
+          <div class="weather-card" id="weatherCard" aria-live="polite">
+            <span class="weather-icon"><i class="bi bi-sun" aria-hidden="true"></i></span>
+            <span class="weather-details"><span class="weather-place" id="wxPlace">Kampala</span><span id="wxMsg">A little sunshine calls for a cool, creamy treat.</span></span>
+            <span class="temp" id="wxTemp" aria-label="Current temperature">--</span>
+            </div>
         </div>
       </div>
     </div>
   </header>
 
-  <section id="catalog" class="py-5">
+  <section class="promise-strip" aria-label="The Pearl Creamery difference">
     <div class="container">
-      <h2 class="font-serif fw-bold mb-1">Our yoghurts</h2>
-      <p class="text-muted mb-4">Made fresh and kept cold until it reaches you.</p>
-      <div id="productGrid" class="row g-4"><p class="text-muted">Loading products&hellip;</p></div>
+      <div><i class="bi bi-droplet-half" aria-hidden="true"></i><span>Freshly made</span></div>
+      <div><i class="bi bi-heart" aria-hidden="true"></i><span>Made with care</span></div>
+      <div><i class="bi bi-snow" aria-hidden="true"></i><span>Delivered chilled</span></div>
+      <div><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Proudly Kampala</span></div>
     </div>
   </section>
 
-  <footer class="pc-footer py-5">
+  <section id="catalog" class="catalog-section">
     <div class="container">
-      <div class="row gy-4 align-items-center">
-        <div class="col-md-5 text-center text-md-start">
-          <p class="mb-1 font-serif fs-4 text-navy">Pearl Creamery</p>
-          <p class="mb-0 small">Fresh yoghurt, made in Kampala.<br>Call <a href="tel:+256780457866"><?= CONTACT_PHONE ?></a></p>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> THE GOOD STUFF</p>
+          <h2>Find your happy.</h2>
+          <p class="section-copy">A little something for every mood. Made fresh, ready when you are.</p>
         </div>
-        <div class="col-md-4 text-center">
-          <p class="small fw-semibold mb-2">Follow and chat with us</p>
-          <div class="d-flex justify-content-center gap-2">
+        <span class="catalog-aside"><i class="bi bi-snow2" aria-hidden="true"></i> Kept cold. Delivered fresh.</span>
+      </div>
+      <div id="productGrid" class="row g-4"><p class="text-muted">Loading our good stuff&hellip;</p></div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <div class="how-intro">
+        <p class="eyebrow"><span></span> EASY AS ONE, TWO, THREE</p>
+        <h2>Goodness is<br><em>on its way.</em></h2>
+        <p>Skip the queues. Your next favourite is only a few taps away.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><span class="step-icon"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i></span><h3>Pick your favourites</h3><p>Explore the menu and add a little joy to your cart.</p></article>
+        <article class="step-card"><span class="step-number">02</span><span class="step-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><h3>Tell us where</h3><p>Checkout as a guest and share your delivery details.</p></article>
+        <article class="step-card"><span class="step-number">03</span><span class="step-icon"><i class="bi bi-box2-heart" aria-hidden="true"></i></span><h3>Enjoy the good stuff</h3><p>We’ll bring your yoghurt to you, fresh and chilled.</p></article>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="pc-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 m-0" href="#top">
+            <span class="brand-mark">P</span>
+            <span class="brand-lockup"><span class="brand-name d-block">Pearl Creamery</span><small class="brand-sub">GOODNESS IN EVERY SPOON</small></span>
+          </a>
+          <p>Fresh yoghurt, made with care in Kampala.</p>
+        </div>
+        <div class="footer-contact">
+          <span class="footer-label">SAY HELLO</span>
+          <a href="tel:+256780457866"><?= CONTACT_PHONE ?></a>
+          <div class="social-links">
             <a class="social-btn social-wa" href="https://wa.me/<?= WHATSAPP_NUMBER ?>" target="_blank" rel="noopener" aria-label="Pearl Creamery on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
             <a class="social-btn social-ig" href="<?= htmlspecialchars(INSTAGRAM_URL, ENT_QUOTES) ?>" target="_blank" rel="noopener" aria-label="Pearl Creamery on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-            <a class="social-btn" href="tel:+256780457866" aria-label="Call Pearl Creamery"><i class="bi bi-telephone" aria-hidden="true"></i></a>
           </div>
         </div>
-        <div class="col-md-3 text-center text-md-end">
-          <a class="btn btn-outline-pearl btn-sm" href="admin/login.php"><i class="bi bi-lock me-1" aria-hidden="true"></i>Staff login</a>
+        <div class="footer-links">
+          <span class="footer-label">GOOD TO KNOW</span>
+          <a href="#catalog">Shop yoghurt</a>
+          <a href="admin/login.php"><i class="bi bi-lock" aria-hidden="true"></i> Staff login</a>
         </div>
       </div>
-      <p class="text-center small mt-4 mb-0">&copy; <?= date('Y') ?> Pearl Creamery. Natural &bull; Fresh &bull; Real.</p>
+      <div class="footer-bottom"><span>&copy; <?= date('Y') ?> Pearl Creamery</span><span>Natural. Fresh. Real.</span></div>
     </div>
   </footer>
 
